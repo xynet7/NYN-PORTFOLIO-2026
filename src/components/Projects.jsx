@@ -8,15 +8,15 @@ const projects = [
     id: 1,
     title: "IntelliMeet AI",
     subtitle: "AI-Powered Video Calling",
-    image: null,
-    link: "#",
+    image: "/intellimeet-preview.jpg",
+    link: "https://intelli-meet-five.vercel.app",
     description: "Peer-to-peer WebRTC video/audio calling with an integrated AI voice layer (STT/TTS) and a real-time AI co-pilot. Powered by a scalable Node.js/WebSocket signaling server."
   },
   {
     id: 2,
     title: "IJCC Official Webpage",
     subtitle: "Full Stack CMS",
-    image: null,
+    image: "/ijcc-preview.jpg",
     link: "https://www.ijcc.in",
     description: "End-to-end web solution with secure authentication, payment gateway integration, and responsive design using React & Firebase."
   },
@@ -24,7 +24,7 @@ const projects = [
     id: 3,
     title: "Master AI Bot",
     subtitle: "Modular AI Chatbot",
-    image: null,
+    image: "/master-bot.png",
     link: "#",
     description: "Modular AI chatbot leveraging NLP and API-based knowledge fetching. Designed for seamless integration into web apps."
   }
@@ -35,29 +35,33 @@ const Projects = () => {
   const wrapperRef = useRef(null);
 
   useGSAP(() => {
-    const panels = gsap.utils.toArray('.project-panel');
+    let mm = gsap.matchMedia();
     
-    // Only apply horizontal scroll if there's more than one project
-    if (panels.length > 1) {
-      gsap.to(wrapperRef.current, {
-        xPercent: -100 * (panels.length - 1) / panels.length,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          pin: true,
-          scrub: 1,
-          snap: 1 / (panels.length - 1),
-          end: () => "+=" + wrapperRef.current.offsetWidth
-        }
-      });
-    }
+    // Only apply horizontal scroll on desktop
+    mm.add("(min-width: 768px)", () => {
+      const panels = gsap.utils.toArray('.project-panel');
+      
+      if (panels.length > 1) {
+        gsap.to(wrapperRef.current, {
+          xPercent: -100 * (panels.length - 1) / panels.length,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            pin: true,
+            scrub: 1,
+            snap: 1 / (panels.length - 1),
+            end: () => "+=" + wrapperRef.current.offsetWidth
+          }
+        });
+      }
+    });
   }, { scope: sectionRef });
 
   return (
     <section className="projects-section" ref={sectionRef} id="projects">
       <h2 className="section-title projects-title">Featured Work</h2>
-      {/* Set dynamic width based on number of projects (100vw per project) */}
-      <div className="projects-wrapper" ref={wrapperRef} style={{ width: `${projects.length * 100}vw` }}>
+      {/* Set dynamic width via CSS var for media query use */}
+      <div className="projects-wrapper" ref={wrapperRef} style={{ '--project-count': projects.length }}>
         {projects.map((project) => (
           <div key={project.id} className="project-panel">
             <div className="project-card glass-panel">
