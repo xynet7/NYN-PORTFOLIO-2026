@@ -25,7 +25,7 @@ const projects = [
     title: "Master AI Bot",
     subtitle: "Modular AI Chatbot",
     image: "/master-bot.png",
-    link: "#",
+    link: "https://github.com/xynet7/MEDI-AI-BOTT.git",
     description: "Modular AI chatbot leveraging NLP and API-based knowledge fetching. Designed for seamless integration into web apps."
   }
 ];
