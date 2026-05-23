@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { FaLaptopCode } from 'react-icons/fa';
 import './Hero.css';
 
 const Hero = () => {
@@ -8,6 +9,14 @@ const Hero = () => {
   
   useGSAP(() => {
     const tl = gsap.timeline();
+
+    // Animate Nav Logo
+    tl.from('.hero-nav', {
+      y: -50,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out'
+    });
     
     // Animate the name letters/words
     tl.from('.hero-text span', {
@@ -16,8 +25,8 @@ const Hero = () => {
       duration: 1.2,
       stagger: 0.15,
       ease: 'power4.out',
-      delay: 0.2
-    });
+      delay: 0.1
+    }, "-=0.5");
     
     // Animate the role
     tl.from('.hero-role', {
@@ -56,6 +65,10 @@ const Hero = () => {
 
   return (
     <section className="hero-section" ref={container}>
+      <div className="hero-nav">
+        <FaLaptopCode className="nav-icon" />
+        <span className="nav-text">NYN.DEV</span>
+      </div>
       <div className="hero-bg"></div>
       <div className="hero-content container">
         <h1 className="hero-text">
